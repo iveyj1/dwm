@@ -99,7 +99,7 @@ struct Client {
 	int bw, oldbw;
 	unsigned int tags;
 	int isfixed, isfloating, isurgent, neverfocus, oldstate, isfullscreen;
-	int isterminal, noswallow;
+	int isterminal, noswallow, issthelp;
 	pid_t pid;
 	Client *next;
 	Client *snext;
@@ -246,6 +246,7 @@ static void spawnfloating(const Arg *arg);
 static void swallow(Client *p, Client *c);
 static Client *swallowingclient(Window w);
 static void tag(const Arg *arg);
+static void tagandview(const Arg *arg);
 static void tagmon(const Arg *arg);
 static Client *termforwin(const Client *c);
 static void tile(Monitor *m);
@@ -302,7 +303,8 @@ static void (*handler[LASTEvent]) (XEvent *) = {
 	[PropertyNotify] = propertynotify,
 	[UnmapNotify] = unmapnotify
 };
-static Atom wmatom[WMLast], netatom[NetLast], dwmspawnatom;
+static Atom wmatom[WMLast], netatom[NetLast], dwmspawnatom, sthelpatom;
+static pid_t pendinghelp;
 static int running = 1;
 static Cur *cursor[CurLast];
 static Clr **scheme;
@@ -350,6 +352,9 @@ applyrules(Client *c)
 	XGetClassHint(dpy, c->win, &ch);
 	class    = ch.res_class ? ch.res_class : broken;
 	instance = ch.res_name  ? ch.res_name  : broken;
+	c->issthelp = !strcmp(class, "StHelp") && !strcmp(instance, "st-help");
+	if (c->issthelp && c->pid == pendinghelp)
+		pendinghelp = 0;
 
 	for (i = 0; i < LENGTH(rules); i++) {
 		r = &rules[i];
@@ -1264,6 +1269,10 @@ manage(Window w, XWindowAttributes *wa)
 		term = termforwin(c);
 	}
 
+	if (c->issthelp) {
+		c->x = c->oldx = c->mon->wx + (c->mon->ww - c->w - 2 * (int)borderpx) / 2;
+		c->y = c->oldy = c->mon->wy + (c->mon->wh - c->h - 2 * (int)borderpx) / 2;
+	}
 	if (c->x + WIDTH(c) > c->mon->wx + c->mon->ww)
 		c->x = c->mon->wx + c->mon->ww - WIDTH(c);
 	if (c->y + HEIGHT(c) > c->mon->wy + c->mon->wh)
@@ -1533,6 +1542,31 @@ pop(Client *c)
 	arrange(c->mon);
 }
 
+static void
+showsthelp(void)
+{
+	static const char *cmd[] = { "dwm-st-help", "--open", NULL };
+	Client *c;
+	Monitor *m;
+
+	for (m = mons; m; m = m->next)
+		for (c = m->stack; c; c = c->snext)
+			if (c->issthelp) {
+				if (selmon != m) {
+					unfocus(selmon->sel, 0);
+					selmon = m;
+				}
+				if (!ISVISIBLE(c))
+					view(&(Arg){ .ui = c->tags });
+				focus(c);
+				restack(m);
+				return;
+			}
+	/* The launcher execs st: suppress repeats even before MapRequest. */
+	if (pendinghelp <= 0 || kill(pendinghelp, 0) < 0)
+		pendinghelp = spawnpid(&(Arg){ .v = cmd });
+}
+
 void
 propertynotify(XEvent *e)
 {
@@ -1545,6 +1579,8 @@ propertynotify(XEvent *e)
 	else if ((ev->window == root) && (ev->atom == dwmspawnatom)
 	         && ev->state != PropertyDelete)
 		handlespawnrequest();
+	else if (ev->window == root && ev->atom == sthelpatom && ev->state == PropertyNewValue)
+		showsthelp();
 	else if (ev->state == PropertyDelete)
 		return; /* ignore */
 	else if ((c = wintoclient(ev->window))) {
@@ -1937,6 +1973,7 @@ setup(void)
 	netatom[NetWMWindowTypeDialog] = XInternAtom(dpy, "_NET_WM_WINDOW_TYPE_DIALOG", False);
 	netatom[NetClientList] = XInternAtom(dpy, "_NET_CLIENT_LIST", False);
 	dwmspawnatom = XInternAtom(dpy, "_DWM_SPAWN", False);
+	sthelpatom = XInternAtom(dpy, "_DWM_ST_HELP", False);
 	/* init cursors */
 	cursor[CurNormal] = drw_cur_create(drw, XC_left_ptr);
 	cursor[CurResize] = drw_cur_create(drw, XC_sizing);
@@ -2110,6 +2147,20 @@ tag(const Arg *arg)
 		focus(NULL);
 		arrange(selmon);
 	}
+}
+
+void
+tagandview(const Arg *arg)
+{
+	Client *c = selmon->sel;
+	unsigned int target = arg->ui & TAGMASK;
+
+	if (!c || !target)
+		return;
+	c->tags = target;
+	view(arg);
+	focus(c);
+	restack(selmon);
 }
 
 void

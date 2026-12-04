@@ -30,8 +30,8 @@ static const Rule rules[] = {
 	 */
 	/* class                     instance title          tags mask  isfloating  isterminal  noswallow  monitor */
 	{ "Gimp",                    NULL,    NULL,          0,         1,          0,           0,        -1 },
-	{ "StHelp",                  NULL,    NULL,          0,         1,          1,           1,        -1 },
 	{ "St",                      NULL,    NULL,          0,         0,          1,           0,        -1 },
+	{ "StHelp",                  "st-help", NULL,        0,         1,          0,           1,        -1 },
 	{ "Swallow",                 NULL,    NULL,          0,         0,          1,           0,        -1 },
 	{ "NoSwallow",               NULL,    NULL,          0,         0,          1,           1,        -1 },
 	{ "st-256color",             NULL,    NULL,          0,         0,          1,           0,        -1 },
@@ -59,7 +59,7 @@ static const Layout layouts[] = {
 #define MODKEY Mod4Mask
 #define TAGKEYS(KEY,TAG) \
 	{ MODKEY,                       KEY,      view,           {.ui = 1 << TAG} }, \
-	{ MODKEY|ShiftMask,             KEY,      tag,            {.ui = 1 << TAG} }, \
+	{ MODKEY|ShiftMask,             KEY,      tagandview,     {.ui = 1 << TAG} }, \
 	{ MODKEY|ControlMask,           KEY,      toggleview,     {.ui = 1 << TAG} }, \
 	{ MODKEY|ControlMask|ShiftMask, KEY,      toggletag,      {.ui = 1 << TAG} },
 

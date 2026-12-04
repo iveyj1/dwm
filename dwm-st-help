@@ -1,6 +1,10 @@
 #!/bin/sh
 # Compact st-reflow help in a temporary floating terminal.
 
+if [ "${1-}" != --open ]; then
+	exec xprop -root -f _DWM_ST_HELP 8s -set _DWM_ST_HELP show
+fi
+
 tmp=$(mktemp "${TMPDIR:-/tmp}/st-reflow-help.XXXXXX") || exit 1
 
 cat > "$tmp" <<'EOF'
@@ -153,5 +157,5 @@ st cannot tell whether the foreground program is bash, an editor, or another
 interactive app. Paste normalization therefore applies to every paste into st.
 EOF
 
-st -c StHelp -n st-help -T 'st-reflow help' -g 92x34 \
-	-e sh -c 'LESS= less -R -i "$1"; rm -f "$1"' sh "$tmp" &
+exec st -c StHelp -n st-help -T 'st-reflow help' -g 92x34 \
+	-e sh -c 'LESS= less -R -i "$1"; rm -f "$1"' sh "$tmp"

@@ -32,7 +32,7 @@ choice=$(printf '%s\n' \
 	'DWM  Super+Shift+Space    toggle focused window floating' \
 	'DWM  Super+Tab            return to previous tag view' \
 	'DWM  Super+1..9           view tag 1..9' \
-	'DWM  Super+Shift+1..9     move window to tag 1..9' \
+	'DWM  Super+Shift+1..9     move focused window to tag and follow it' \
 	'DWM  Super+Ctrl+1..9      toggle tag in current view' \
 	'DWM  Super+Ctrl+Shift+1..9 toggle tag on focused window' \
 	'DWM  Super+0              view all tags' \
@@ -40,7 +40,7 @@ choice=$(printf '%s\n' \
 	'DWM  Super+, / Super+.    focus previous / next monitor' \
 	'DWM  Super+Shift+, / .    move window to previous / next monitor' \
 	'DWM  Super+Shift+K        show this keymap' \
-	'DWM  Super+Shift+H        show st-reflow help' \
+	'DWM  Super+Shift+H        open or focus st-reflow help' \
 	'DWM  Super+Q              close focused window' \
 	'DWM  Super+Shift+Q        quit dwm' \
 	'DWM  Super+F1             toggle speaker mute' \

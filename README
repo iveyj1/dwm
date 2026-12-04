@@ -113,7 +113,7 @@ and truncated words horizontally. For smaller screens or larger fonts, try
 `DWM_KEYMAP_LINES=8 dwm-keymap`. A general dmenu fix would clamp row count to the
 selected monitor height and size centered width to the longest entry (bounded by
 monitor width). dmenu does not wrap entries; filter to narrow the list, or use a
-wrapping terminal pager for long-form help. `Super+Shift+H` opens the st pager;
+wrapping terminal pager for long-form help. `Super+Shift+H` opens a floating st pager or focuses it on its existing tag and monitor;
 PageUp/PageDown scroll, `/` searches with smart case, `q` closes.
 The keymap requires this local dmenu's `-s` option; the st pager uses `less -i`. Its long lines wrap even when
 LESS normally enables horizontal chopping.
