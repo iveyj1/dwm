@@ -45,10 +45,10 @@ class Keymap(unittest.TestCase):
         self.assertEqual(args[args.index('-l') + 1], '24')
         for entry in result['entries'].splitlines():
             self.assertTrue(entry.startswith(('DWM  ', 'ST   ')), entry)
-        for text in ('Super+Shift+P', 'Super+Shift+E', 'Super+B              toggle bar',
+        for text in ('Super+P ', 'Super+Shift+P', 'Super+Shift+E', 'Super+B              toggle bar',
                      'Copy mode: W/E/B', 'Ctrl+Shift+NumLock', 'dwm intercepts'):
             self.assertIn(text, result['entries'])
-        for stale in ('Super+P ', 'also toggles bar', 'also opens browser'):
+        for stale in ('also toggles bar', 'also opens browser'):
             self.assertNotIn(stale, result['entries'])
         self.assertEqual(result['action'], '')
 

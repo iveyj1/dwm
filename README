@@ -122,6 +122,10 @@ Maintenance rule: any change to dwm key/button bindings, or to st-reflow shortcu
 
 Common bindings:
 
+- `Super+P`: enter a shell command and run it asynchronously from `$HOME`, without
+  a terminal. Uses `/bin/sh` and the dwm session's PATH (not interactive shell
+  aliases or shell startup files). Escape or blank input cancels; output goes
+  to the session log. Use a terminal for commands requiring interactive input.
 - `Super+Shift+P`: application launcher
 - `Super+Return`: st terminal
 - `Super+Shift+Return`: Kitty terminal

@@ -36,7 +36,7 @@ dist: clean
 install: all
 	mkdir -p ${DESTDIR}${PREFIX}/bin
 
-	install -m 755 wsup-tui ${DESTDIR}${PREFIX}/bin/
+	install -m 755 dwm-run wsup-tui ${DESTDIR}${PREFIX}/bin/
 	install -m 644 wsup.py ${DESTDIR}${PREFIX}/bin/
 
 	cp -f dwm \
@@ -73,7 +73,7 @@ install: all
 	chmod 644 ${DESTDIR}${MANPREFIX}/man1/dwm.1
 
 uninstall:
-	rm -f ${DESTDIR}${PREFIX}/bin/wsup-tui ${DESTDIR}${PREFIX}/bin/wsup.py
+	rm -f ${DESTDIR}${PREFIX}/bin/dwm-run ${DESTDIR}${PREFIX}/bin/wsup-tui ${DESTDIR}${PREFIX}/bin/wsup.py
 	rm -f ${DESTDIR}${PREFIX}/bin/dwm ${DESTDIR}${PREFIX}/bin/dwm-spawn ${DESTDIR}${PREFIX}/bin/dwm-keymap\
 		${DESTDIR}${PREFIX}/bin/dwm-st-help\
 		${DESTDIR}${PREFIX}/bin/dwm-suspend\
@@ -90,6 +90,8 @@ check:
 	python3 tests/redshift.py
 	@for f in brightness-up brightness-down dwm-suspend dwm-screenshot dwm-screenshot-full dwm-keymap dwm-st-help dwm-fmgr dwm-term-fmgr; do sh -n "$$f" || exit; done
 	python3 tests/helpers.py
+	sh -n dwm-run
+	python3 tests/run.py
 	python3 tests/keymap.py
 	python3 tests/rename.py
 	python3 tests/swallow.py

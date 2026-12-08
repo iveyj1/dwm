@@ -11,6 +11,7 @@ menu=dmenu
 command -v dmenu-font >/dev/null 2>&1 && menu=dmenu-font
 
 choice=$(printf '%s\n' \
+	'DWM  Super+P              run shell command from home (no terminal)' \
 	'DWM  Super+Shift+P        application launcher' \
 	'DWM  Super+Return         st terminal' \
 	'DWM  Super+Shift+Return   Kitty terminal' \
@@ -112,6 +113,7 @@ choice=$(printf '%s\n' \
 		-nb '#222222' -nf '#bbbbbb' -sb '#005577' -sf '#eeeeee') || exit 0
 
 case $choice in
+'DWM  Super+P '* ) exec dwm-run ;;
 'DWM  Super+Shift+P '* ) exec dmenu_run ;;
 'DWM  Super+Return '* ) cd "$HOME" && exec st ;;
 'DWM  Super+Shift+Return '* ) cd "$HOME" && exec kitty ;;

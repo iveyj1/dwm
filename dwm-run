@@ -1,0 +1,8 @@
+#!/bin/sh
+# dwm spawns this helper asynchronously; run the entered shell command without a terminal.
+menu=dmenu
+command -v dmenu-font >/dev/null 2>&1 && menu=dmenu-font
+command=$("$menu" -p 'Run in ~:' </dev/null) || exit 0
+case $command in *[![:space:]]*) ;; *) exit 0 ;; esac
+cd "$HOME" || exit 1
+exec /bin/sh -c "$command" </dev/null

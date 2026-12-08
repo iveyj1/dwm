@@ -117,6 +117,7 @@ static const Key keys[] = {
 	{ Mod1Mask,                     XF86XK_MonBrightnessUp,  spawn, SHCMD("dwm-redshift stop") },
     { 0,                            XK_Print,  spawn,          {.v = screenshotcmd } },
     { ShiftMask,                    XK_Print,  spawn,          {.v = screenshotfullcmd } },
+	{ MODKEY,                       XK_p,      spawn,          SHCMD("dwm-run") },
 	{ MODKEY|ShiftMask,             XK_p,      spawn,          {.v = dmenucmd } },
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
 	{ MODKEY|ShiftMask,             XK_Return, spawn,          {.v = term1cmd } },
