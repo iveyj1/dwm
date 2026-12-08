@@ -30,9 +30,9 @@ fi
 target=$(awk -v cur="$cur" -v max="$max" -v direction="$direction" '
 BEGIN {
     if (max > 255)
-        split("1 2 2000 4000 8000 16000 32000 64000", levels, " ")
+        split("1 1000 2000 4000 8000 16000 32000 64000", levels, " ")
     else
-        split("1 4 8 16 32 64 125 255", levels, " ")
+        split("1 4 8 16 32 64 128 255", levels, " ")
 
     if (direction == "up") {
         for (i = 1; i <= 8; i++) {
@@ -53,7 +53,7 @@ BEGIN {
                 exit
             }
         }
-        print 0
+        print 1
     }
 }')
 
