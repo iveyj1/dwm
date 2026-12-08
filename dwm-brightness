@@ -1,0 +1,61 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 1 ] || { [ "$1" != "up" ] && [ "$1" != "down" ]; }; then
+    echo "brightness change must be up or down" >&2
+    exit 1
+fi
+direction=$1
+
+cur=$(brightnessctl get) || {
+    echo "brightness: cannot read backlight" >&2
+    exit 1
+}
+max=$(brightnessctl max) || {
+    echo "brightness: cannot read maximum" >&2
+    exit 1
+}
+
+case $cur in
+    ''|*[!0-9]*) echo "brightness: invalid current value" >&2; exit 1 ;;
+esac
+case $max in
+    ''|*[!0-9]*) echo "brightness: invalid maximum" >&2; exit 1 ;;
+esac
+if [ "$max" -le 0 ]; then
+    echo "brightness: maximum must be positive" >&2
+    exit 1
+fi
+
+target=$(awk -v cur="$cur" -v max="$max" -v direction="$direction" '
+BEGIN {
+    if (max > 255)
+        split("1 2 2000 4000 8000 16000 32000 64000", levels, " ")
+    else
+        split("1 4 8 16 32 64 125 255", levels, " ")
+
+    if (direction == "up") {
+        for (i = 1; i <= 8; i++) {
+            if (levels[i] > cur) {
+                target = levels[i]
+                if (target > max) target = max
+                printf "%.0f\n", target
+                exit
+            }
+        }
+        printf "%.0f\n", max
+    } else {
+        for (i = 8; i >= 1; i--) {
+            if (levels[i] < cur) {
+                target = levels[i]
+                if (target > max) target = max
+                printf "%.0f\n", target
+                exit
+            }
+        }
+        print 0
+    }
+}')
+
+exec brightnessctl set "$target"
+ 

@@ -46,8 +46,7 @@ install: all
 		dwm-suspend\
 		dwm-redshift\
 		dwm-process\
-		brightness-up\
-		brightness-down\
+		dwm-brightness\
 		dwm-screenshot\
 		dwm-screenshot-full\
 		dwm-fmgr\
@@ -61,8 +60,7 @@ install: all
 			  ${DESTDIR}${PREFIX}/bin/dwm-suspend \
 			  ${DESTDIR}${PREFIX}/bin/dwm-redshift \
 			  ${DESTDIR}${PREFIX}/bin/dwm-process \
-			  ${DESTDIR}${PREFIX}/bin/brightness-up \
-			  ${DESTDIR}${PREFIX}/bin/brightness-down \
+			  ${DESTDIR}${PREFIX}/bin/dwm-brightness \
 			  ${DESTDIR}${PREFIX}/bin/dwm-screenshot \
 			  ${DESTDIR}${PREFIX}/bin/dwm-screenshot-full \
 			  ${DESTDIR}${PREFIX}/bin/dwm-fmgr\
@@ -79,8 +77,7 @@ uninstall:
 		${DESTDIR}${PREFIX}/bin/dwm-suspend\
 		${DESTDIR}${PREFIX}/bin/dwm-redshift\
 		${DESTDIR}${PREFIX}/bin/dwm-process\
-		${DESTDIR}${PREFIX}/bin/brightness-up 
-		${DESTDIR}${PREFIX}/bin/brightness-down\
+		${DESTDIR}${PREFIX}/bin/dwm-brightness\  
 		${DESTDIR}${PREFIX}/bin/dwm-fmgr\
 		${DESTDIR}${PREFIX}/bin/dwm-term-fmgr\
 		${DESTDIR}${MANPREFIX}/man1/dwm.1
@@ -88,7 +85,7 @@ uninstall:
 check:
 	bash -n dwm-redshift
 	python3 tests/redshift.py
-	@for f in brightness-up brightness-down dwm-suspend dwm-screenshot dwm-screenshot-full dwm-keymap dwm-st-help dwm-fmgr dwm-term-fmgr; do sh -n "$$f" || exit; done
+	@for f in dwm-brightness dwm-suspend dwm-screenshot dwm-screenshot-full dwm-keymap dwm-st-help dwm-fmgr dwm-term-fmgr; do sh -n "$$f" || exit; done
 	python3 tests/helpers.py
 	sh -n dwm-run
 	python3 tests/run.py
